@@ -1,0 +1,147 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && !id.matches('.*(/|\\.\\.).*');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'totalVoiceSessions',
+          'createdAt',
+          'lastActiveAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'totalVoiceSessions',
+          'createdAt',
+          'lastActiveAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 200
+        && data.totalVoiceSessions is int
+        && data.totalVoiceSessions >= 0
+        && data.totalVoiceSessions <= 1000000
+        && data.createdAt is timestamp
+        && data.createdAt <= request.time
+        && data.lastActiveAt is timestamp
+        && data.lastActiveAt <= request.time;
+    }
+
+    function isValidMunaPreferences(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'assistantName',
+          'voiceId',
+          'languageCode',
+          'soundEffectsEnabled',
+          'autoReconnectEnabled',
+          'animationsEnabled',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'assistantName',
+          'voiceId',
+          'languageCode',
+          'soundEffectsEnabled',
+          'autoReconnectEnabled',
+          'animationsEnabled',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.userId is string
+        && data.userId == userId
+        && data.assistantName is string
+        && data.assistantName.size() >= 1
+        && data.assistantName.size() <= 40
+        && data.voiceId is string
+        && data.voiceId in ['Aoede', 'Leda', 'Zephyr', 'Kore', 'Sulafat', 'Despina', 'Autonoe', 'Achernar']
+        && data.languageCode is string
+        && data.languageCode in ['AUTO', 'ENGLISH', 'HINDI', 'NEPALI']
+        && data.soundEffectsEnabled is bool
+        && data.autoReconnectEnabled is bool
+        && data.animationsEnabled is bool
+        && data.createdAt is timestamp
+        && data.createdAt <= request.time
+        && data.updatedAt is timestamp
+        && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'totalVoiceSessions',
+          'lastActiveAt'
+        ])
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /preferences/{prefId} {
+        allow get, delete: if isOwner(userId) && isValidId(userId) && isValidId(prefId);
+        allow list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(prefId)
+          && isValidMunaPreferences(incoming(), userId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(prefId)
+          && isValidMunaPreferences(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'assistantName',
+            'voiceId',
+            'languageCode',
+            'soundEffectsEnabled',
+            'autoReconnectEnabled',
+            'animationsEnabled',
+            'updatedAt'
+          ])
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

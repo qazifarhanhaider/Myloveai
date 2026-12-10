@@ -1,0 +1,79 @@
+<resources>
+    <string name="app_name">Muna AI</string>
+    <string name="brand_title">MUNA AI</string>
+    <string name="brand_subtitle">Your Personal AI Voice Assistant</string>
+
+    <string name="status_idle">Idle</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_thinking">Thinking</string>
+    <string name="status_speaking">Speaking</string>
+    <string name="status_happy">Happy</string>
+    <string name="status_disconnected">Disconnected</string>
+
+    <string name="cd_muna_avatar">Muna animated AI avatar</string>
+    <string name="cd_mic_button">Toggle microphone listening</string>
+    <string name="cd_power_button">Power assistant on or off</string>
+    <string name="cd_settings_button">Open settings</string>
+    <string name="cd_back_button">Navigate back</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_assistant">Assistant Profile</string>
+    <string name="settings_section_audio">Audio &amp; Visuals</string>
+    <string name="settings_section_avatar">Avatar Assets</string>
+    <string name="settings_section_diagnostics">System &amp; Permissions</string>
+    <string name="settings_section_about">About Muna AI</string>
+
+    <string name="assistant_name_label">Assistant Name</string>
+    <string name="assistant_name_value">Muna</string>
+    <string name="voice_selection_label">Voice Persona</string>
+    <string name="language_preference_label">Language Preference</string>
+    <string name="sound_effects_label">Sound Effects</string>
+    <string name="auto_reconnect_label">Auto Reconnect</string>
+    <string name="animations_label">Avatar &amp; Particle Animations</string>
+    <string name="avatar_default_label">Default Avatar Image</string>
+    <string name="avatar_happy_label">Happy Avatar Image</string>
+    <string name="avatar_reset_label">Reset Built-in Avatars</string>
+
+    <string name="mic_permission_label">Microphone Permission</string>
+    <string name="api_status_label">Gemini Live Connection</string>
+    <string name="network_status_label">Internet Connectivity</string>
+    <string name="grant_permission_action">Grant</string>
+    <string name="open_app_settings_action">App Settings</string>
+
+    <string name="about_description">Muna AI is a real-time, voice-only personal assistant supporting English, Hindi, and Nepali with natural conversational flow, barge-in interruption, and secure device tools.</string>
+
+    <string name="permission_rationale_title">Microphone Access Required</string>
+    <string name="permission_rationale_body">Muna needs microphone access to hear you and respond in real time. Audio is streamed securely during your active voice session.</string>
+    <string name="offline_notice">No internet connection. Waiting to reconnect…</string>
+
+    <string name="auth_welcome_title">Sign in to Personalize Muna</string>
+    <string name="auth_welcome_subtitle">Sync your voice persona, language preference, and session settings securely across your devices.</string>
+    <string name="auth_feature_voice">Voice-Only AI</string>
+    <string name="auth_feature_sync">Cloud Synced</string>
+    <string name="auth_sign_in_with_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+
+    <string name="settings_section_account">Account &amp; Cloud Sync</string>
+    <string name="sign_out_action">Sign Out</string>
+    <string name="cloud_sync_synced">Cloud Synced</string>
+    <string name="cloud_sync_syncing">Syncing…</string>
+    <string name="cloud_sync_offline">Offline Mode</string>
+    <string name="cloud_sync_error">Sync Attention Needed</string>
+
+    <string name="dashboard_tab_voice">Voice AI</string>
+    <string name="dashboard_tab_video">Video Box</string>
+    <string name="video_box_title">Animated Media Showcase</string>
+    <string name="video_box_logo_badge">Brand Logo</string>
+    <string name="video_box_upload_logo">Upload Logo</string>
+    <string name="video_box_upload_video">Upload Video</string>
+    <string name="video_box_clear_video">Clear Video</string>
+    <string name="video_box_restore_default">Default Media</string>
+    <string name="video_box_placeholder_title">No Video Loaded</string>
+    <string name="video_box_placeholder_subtitle">Upload any video to play inside this 3D RGB showcase frame</string>
+    <string name="cd_brand_logo">Uploaded brand logo</string>
+    <string name="cd_video_play_pause">Play or pause video</string>
+    <string name="cd_video_mute_unmute">Mute or unmute video</string>
+    <string name="cd_video_fullscreen">Toggle fullscreen video</string>
+    <string name="cd_video_exit_fullscreen">Exit fullscreen video</string>
+</resources>

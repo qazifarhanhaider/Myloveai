@@ -1,0 +1,6 @@
+{
+  "name": "Muna AI",
+  "description": "Real-time futuristic AI voice assistant powered by Gemini Live.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
